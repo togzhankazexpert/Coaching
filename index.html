@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Coaching Canvas — From Idea to Mentoring Program</title>
+<style>
+:root{--teal:#0F5C63;--teal2:#2B7A80;--bg:#FAFCFB;--sage:#DCE9E2;--saged:#7FA394;--lav:#EEEAF6;--sand:#F3ECDD;--slate:#E6ECF0;--slated:#62798A;--ink:#1D2B2E;--line:#C9D6D4;--mute:#5F7174}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;padding:28px clamp(14px,3vw,44px) 48px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:2px solid var(--teal);padding-bottom:14px;margin-bottom:22px}
+h1{font-size:clamp(26px,3.2vw,38px);color:var(--teal);letter-spacing:.02em}
+.sub{font-size:clamp(14px,1.5vw,18px);color:var(--ink);margin-top:4px;letter-spacing:.06em}
+.meta{color:var(--mute);font-size:13px;margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-size:13px;border:1px solid var(--teal);background:var(--teal);color:#fff;padding:8px 14px;border-radius:4px;cursor:pointer}
+button.ghost{background:transparent;color:var(--teal)}
+button:hover{opacity:.88}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--teal2);outline-offset:2px}
+#saved{font-size:12px;color:var(--mute);min-width:90px}
+.row{display:grid;gap:18px;margin-bottom:18px}
+.r1{grid-template-columns:1fr 1fr}
+.r2{grid-template-columns:1.7fr 1fr}
+@media(max-width:980px){.r1,.r2{grid-template-columns:1fr}}
+section{border:1px solid var(--line);border-radius:6px;padding:20px 22px;background:#fff}
+section.b1{background:var(--sage)}
+section.b2{background:var(--slate)}
+section.b3{background:#fff;border:1.5px solid var(--teal)}
+section.b4{background:var(--sand)}
+.tag{font-size:12px;color:var(--teal);font-weight:600;letter-spacing:.04em}
+h2{font-size:22px;color:var(--teal);margin:2px 0 8px}
+h3{font-size:17px;color:var(--teal);margin:0 0 6px}
+details{margin:6px 0 12px;font-size:13.5px;color:var(--mute)}
+summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:13px}
+details ul{margin:6px 0 0;padding-left:18px}
+details li{margin:2px 0}
+label.f{display:block;margin:10px 0 0;font-size:13px;font-weight:600;color:var(--ink)}
+textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;padding:7px 9px;resize:vertical;min-height:40px;line-height:1.4;display:block;margin-top:4px}
+textarea:focus{border-color:var(--teal2)}
+table{width:100%;border-collapse:collapse;margin:8px 0 4px;background:#fff}
+th,td{border:1px solid var(--line);padding:0;vertical-align:top;text-align:left}
+th{background:rgba(15,92,99,.08);color:var(--teal);font-size:12.5px;font-weight:600;padding:7px 9px}
+td textarea{border:0;border-radius:0;margin:0;min-height:48px;background:transparent}
+td.n{width:34px;text-align:center;padding:9px 0;color:var(--teal);font-weight:600}
+td.sl{width:170px;padding:8px 10px;background:#fff}
+.sw{display:flex;align-items:center;gap:8px}
+.val{min-width:28px;text-align:center;font-weight:700;color:var(--teal);font-size:16px}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.zone{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.zone:first-of-type{border-top:0;padding-top:0;margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
+.ab{display:grid;grid-template-columns:1fr 42px 1fr;gap:10px;align-items:stretch}
+.pt{border-radius:5px;padding:12px 14px}
+.pa{background:var(--sand)}
+.pb{background:var(--sage)}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:30px}
+@media(max-width:700px){.ab{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:30px}}
+.scale{margin:10px 0 4px;background:#fff;border:1px solid var(--line);border-radius:5px;padding:12px 14px}
+.lg{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:2px}
+.big{font-family:Georgia,serif;font-size:34px;color:var(--teal);font-weight:600;min-width:48px;text-align:center}
+.first{background:#fff;border:1.5px solid var(--teal);border-radius:5px;padding:10px 14px;margin-top:12px}
+.final{background:var(--teal);color:#fff;border-radius:6px;padding:22px 26px}
+.final h2{color:#fff}
+.final .hint{font-family:Georgia,serif;font-style:italic;font-size:17px;opacity:.92;margin:4px 0 10px}
+.final textarea{min-height:72px;font-size:17px;border:0}
+.q{font-size:13px}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ body{padding:0;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tools,details summary,#saved{display:none}
+ details{display:none}
+ section,.final{break-inside:avoid}
+ .row{gap:10px;margin-bottom:10px}
+ textarea{resize:none;border-color:#ddd}
+ .r1,.r2{grid-template-columns:1fr 1fr}
+ .r2{grid-template-columns:1.6fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>DIGITAL COACHING CANVAS</h1>
+  <div class="sub">FROM IDEA TO MENTORING PROGRAM</div>
+  <div class="meta">GROW | 60 MINUTES</div>
+ </div>
+ <div class="tools">
+  <span id="saved">Автосохранение включено</span>
+  <button class="ghost" id="hide">Скрыть вопросы коуча</button>
+  <button class="ghost" id="clear">Очистить</button>
+  <button id="print">Печать / PDF</button>
+ </div>
+</header>
+
+<div class="row r1">
+ <section class="b1">
+  <div class="tag">G — GOAL · 5 MINUTES</div>
+  <h2>MY GOAL</h2>
+  <details open><summary>Вопросы коуча</summary><ul>
+   <li>Какую менторскую программу Вы хотите создать?</li><li>Для кого?</li><li>Почему именно эта тема?</li><li>Что должно быть определено к концу нашей встречи?</li></ul></details>
+  <label class="f">1. Название / идея программы<textarea data-k="g1" rows="2"></textarea></label>
+  <label class="f">2. Моя цель на сегодняшнюю сессию<textarea data-k="g2" rows="2"></textarea></label>
+  <label class="f">3. Ожидаемый результат встречи<textarea data-k="g3" rows="2"></textarea></label>
+ </section>
+
+ <section class="b2">
+  <div class="tag">R — REALITY · 10 MINUTES</div>
+  <h2>MY RESOURCES &amp; EXPERIENCE</h2>
+  <details open><summary>Вопросы коуча</summary><ul>
+   <li>Что у Вас уже есть для создания программы?</li><li>Какой опыт Вы можете передать участницам?</li><li>Какие результаты подтверждают Вашу экспертность?</li><li>Какие компетенции являются Вашими сильными сторонами?</li><li>Чего пока не хватает?</li></ul></details>
+  <table><thead><tr><th>Мой ресурс / компетенция</th><th>Моя оценка (1–10)</th><th>Что подтверждает эту оценку?</th></tr></thead><tbody id="res"></tbody></table>
+  <h3 style="margin-top:14px">Мой опыт → что я передаю</h3>
+  <table><thead><tr><th>Мой опыт</th><th>Мой главный урок</th><th>Что я могу передать участницам</th></tr></thead><tbody id="exp"></tbody></table>
+ </section>
+</div>
+
+<div class="row r2">
+ <section class="b3">
+  <div class="tag">O — OPTIONS · 25 MINUTES</div>
+  <h2>DESIGN MY MENTORING PROGRAM</h2>
+
+  <div class="zone">
+   <h3>A. TARGET AUDIENCE — МОЯ УЧАСТНИЦА</h3>
+   <details open><summary>Вопросы коуча</summary><ul>
+    <li>Каких именно женщин Вы хотите сопровождать?</li><li>В какой ситуации они находятся?</li><li>С какой главной проблемой сталкиваются?</li><li>Чего хотят достичь?</li><li>Почему им нужен ментор?</li></ul></details>
+   <div class="grid3">
+    <label class="f">Кто она?<textarea data-k="a1" rows="3"></textarea></label>
+    <label class="f">Её текущая ситуация<textarea data-k="a2" rows="3"></textarea></label>
+    <label class="f">Главная проблема / запрос<textarea data-k="a3" rows="3"></textarea></label>
+   </div>
+   <div class="grid2">
+    <label class="f">Её ожидания<textarea data-k="a4" rows="3"></textarea></label>
+    <label class="f">Желаемый результат<textarea data-k="a5" rows="3"></textarea></label>
+   </div>
+  </div>
+
+  <div class="zone">
+   <h3>B. TRANSFORMATION — ТРАНСФОРМАЦИЯ</h3>
+   <div class="ab">
+    <div class="pt pa"><strong>ТОЧКА А — ДО ПРОГРАММЫ</strong>
+     <label class="f">Ситуация участницы<textarea data-k="ta1" rows="2"></textarea></label>
+     <label class="f">Её сложности<textarea data-k="ta2" rows="2"></textarea></label>
+     <label class="f">Ограничения<textarea data-k="ta3" rows="2"></textarea></label>
+     <label class="f">Текущие результаты<textarea data-k="ta4" rows="2"></textarea></label></div>
+    <div class="arrow" aria-hidden="true">➜</div>
+    <div class="pt pb"><strong>ТОЧКА Б — ПОСЛЕ ПРОГРАММЫ</strong>
+     <label class="f">Что изменилось<textarea data-k="tb1" rows="2"></textarea></label>
+     <label class="f">Что она умеет делать<textarea data-k="tb2" rows="2"></textarea></label>
+     <label class="f">Какие решения принимает<textarea data-k="tb3" rows="2"></textarea></label>
+     <label class="f">Каких результатов достигла<textarea data-k="tb4" rows="2"></textarea></label></div>
+   </div>
+  </div>
+
+  <div class="zone">
+   <h3>C. PROGRAM ARCHITECTURE — АРХИТЕКТУРА ПРОГРАММЫ</h3>
+   <table><thead><tr><th>№</th><th>Тема / модуль</th><th>Что передаёт ментор?</th><th>Результат участницы</th></tr></thead><tbody id="arch"></tbody></table>
+   <div class="grid3">
+    <label class="f">Формат<textarea data-k="p1" rows="2" placeholder="индивидуальный / групповой / комбинированный"></textarea></label>
+    <label class="f">Продолжительность программы<textarea data-k="p2" rows="2"></textarea></label>
+    <label class="f">Количество встреч<textarea data-k="p3" rows="2"></textarea></label>
+    <label class="f">Частота встреч<textarea data-k="p4" rows="2"></textarea></label>
+    <label class="f">Практические задания<textarea data-k="p5" rows="2"></textarea></label>
+    <label class="f">Поддержка между встречами<textarea data-k="p6" rows="2"></textarea></label>
+   </div>
+   <label class="f">Итоговый результат<textarea data-k="p7" rows="2"></textarea></label>
+  </div>
+ </section>
+
+ <section class="b4">
+  <div class="tag">W — WILL · 20 MINUTES</div>
+  <h2>MY ACTION PLAN</h2>
+  <details open><summary>Вопросы коуча</summary><ul>
+   <li>Насколько Вы готовы перейти от идеи к разработке программы?</li><li>Почему Вы выбрали именно эту оценку?</li><li>Что поможет подняться на один пункт выше?</li><li>Что может помешать?</li><li>Какое первое действие Вы готовы предпринять?</li></ul></details>
+  <div class="scale">
+   <strong>Моя готовность</strong>
+   <div class="sw"><input type="range" min="1" max="10" step="1" data-s="ready" aria-label="Готовность от 1 до 10"><span class="big" data-o="ready">–</span></div>
+   <div class="lg"><span>1 — пока не готова</span><span>10 — полностью готова к реализации</span></div>
+  </div>
+  <label class="f">Почему именно эта оценка?<textarea data-k="w1" rows="2"></textarea></label>
+  <label class="f">Что поможет подняться на один пункт выше?<textarea data-k="w2" rows="2"></textarea></label>
+  <label class="f">Что может помешать?<textarea data-k="w3" rows="2"></textarea></label>
+  <h3 style="margin-top:16px">План действий на 7 дней</h3>
+  <table><thead><tr><th>№</th><th>Моё действие</th><th style="width:110px">Срок</th></tr></thead><tbody id="act"></tbody></table>
+  <div class="first"><strong>MY FIRST STEP — МОЙ ПЕРВЫЙ КОНКРЕТНЫЙ ШАГ</strong><textarea data-k="fs" rows="2"></textarea></div>
+ </section>
+</div>
+
+<section class="final">
+ <h2>MY MENTORING PROGRAM IN ONE SENTENCE</h2>
+ <div class="hint">«Я помогаю ________, которые сталкиваются с ________, достичь ________ с помощью ________.»</div>
+ <textarea data-k="one" rows="3" aria-label="Итоговая формулировка"></textarea>
+</section>
+
+<script>
+(function(){
+ var KEY='dcc-grow-v1', D={}, mem=false;
+ try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){mem=true}
+ var $=function(s,r){return (r||document).querySelector(s)};
+ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+ function ta(k,r){return '<textarea data-k="'+k+'" rows="'+(r||2)+'"></textarea>'}
+ function sl(k){return '<div class="sw"><input type="range" min="1" max="10" step="1" data-s="'+k+'" aria-label="Оценка от 1 до 10"><span class="val" data-o="'+k+'">–</span></div>'}
+ function build(id,n,cols){
+  var h='';
+  for(var i=1;i<=n;i++){
+   h+='<tr>';
+   cols.forEach(function(c){
+    if(c==='n')h+='<td class="n">'+i+'</td>';
+    else if(c==='s')h+='<td class="sl">'+sl(id+i+'s')+'</td>';
+    else h+='<td>'+ta(id+i+c)+'</td>';
+   });
+   h+='</tr>';
+  }
+  $('#'+id).innerHTML=h;
+ }
+ build('res',5,['a','s','b']);
+ build('exp',3,['a','b','c']);
+ build('arch',5,['n','a','b','c']);
+ build('act',3,['n','a','b']);
+ var t;
+ function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(D));flash('Сохранено')}catch(e){flash('Сохранение в браузере недоступно — используйте печать/PDF')}
+ }
+ function flash(m){var s=$('#saved');s.textContent=m;clearTimeout(t);t=setTimeout(function(){s.textContent='Автосохранение включено'},1800)}
+ function grow(el){el.style.height='auto';el.style.height=Math.max(el.scrollHeight+2,40)+'px'}
+ function paint(){
+  $$('textarea[data-k]').forEach(function(el){el.value=D[el.dataset.k]||'';grow(el)});
+  $$('input[data-s]').forEach(function(el){
+   var v=D[el.dataset.s];el.value=v||5;
+   $$('[data-o="'+el.dataset.s+'"]').forEach(function(o){o.textContent=v||'–'});
+  });
+ }
+ document.addEventListener('input',function(e){
+  var el=e.target;
+  if(el.dataset.k){D[el.dataset.k]=el.value;grow(el);save()}
+  else if(el.dataset.s){D[el.dataset.s]=el.value;
+   $$('[data-o="'+el.dataset.s+'"]').forEach(function(o){o.textContent=el.value});save()}
+ });
+ $('#print').onclick=function(){
+  $$('details').forEach(function(d){d.dataset.was=d.open;});
+  window.print();
+ };
+ $('#clear').onclick=function(){
+  if(!confirm('Очистить все поля Canvas? Это действие нельзя отменить.'))return;
+  D={};try{localStorage.removeItem(KEY)}catch(e){}
+  paint();flash('Очищено');
+ };
+ var hidden=false;
+ $('#hide').onclick=function(){
+  hidden=!hidden;
+  $$('details').forEach(function(d){d.open=!hidden});
+  this.textContent=hidden?'Показать вопросы коуча':'Скрыть вопросы коуча';
+ };
+ window.addEventListener('beforeprint',function(){$$('textarea').forEach(grow)});
+ paint();
+})();
+</script>
+</body>
+</html>
